@@ -1,0 +1,18 @@
+services:
+  my-ledger:
+    # GitHub Actions가 빌드해 GHCR에 올린 이미지를 사용합니다.
+    image: ghcr.io/kwontaejeong/my-ledger:latest
+    container_name: my-ledger
+    restart: unless-stopped
+    ports:
+      - "5050:8080"
+    environment:
+      - TZ=Asia/Seoul
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__Default=Data Source=/app/data/ledger.db
+      - Jwt__SecretKey=${JWT_SECRET_KEY}
+      # 최초 계정 생성 후 추가 가입을 막으려면 false로 변경하세요.
+      - Auth__AllowRegistration=${ALLOW_REGISTRATION:-true}
+    volumes:
+      # 시놀로지 NAS 공유폴더 경로 (미리 폴더를 생성해 두세요)
+      - /volume1/docker/my-ledger/data:/app/data

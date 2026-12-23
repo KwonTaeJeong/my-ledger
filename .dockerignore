@@ -1,0 +1,11 @@
+.git
+.github
+**/bin
+**/obj
+**/node_modules
+client/dist
+server/MyLedger.Api/appdata
+*.db
+*.db-shm
+*.db-wal
+.env
